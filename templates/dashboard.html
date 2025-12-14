@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления - Управление подписками</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <img src="static\items\icons8-дата-оплаты-50.png" alt="">
+        <h1>Панель управления подписками</h1>
+        <button class="logout-btn" onclick="location.href='/logout'">Выйти</button>
+    </div>
+
+    <div class="nav">
+        <a href="/dashboard" class="active">Панель управления</a>
+        <a href="/subscriptions">Мои подписки</a>
+    </div>
+
+    <div class="container">
+        {% if error %}
+        <div class="error-message">
+            <strong>Ошибка:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <div class="welcome-card">
+            <h2>Добро пожаловать, {{ username }}!</h2>
+            <p>Здесь вы можете управлять всеми вашими финансовыми подписками.</p>
+        </div>
+
+        <h2 class="section-title">Общая статистика</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Активных подписок</div>
+                <div class="stat-value">{{ stats.total_subscriptions or 0 }}</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Ежемесячные расходы</div>
+                <div class="stat-value">{{ "%.2f"|format(stats.monthly_total or 0) }} ₽</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Годовые расходы</div>
+                <div class="stat-value">{{ "%.2f"|format(stats.yearly_total or 0) }} ₽</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Ежемесячных подписок</div>
+                <div class="stat-value">{{ stats.monthly_subscriptions or 0 }}</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Ближайшие списания</h2>
+        {% if upcoming %}
+        <div class="upcoming-list">
+            {% for sub in upcoming %}
+            <div class="subscription-item">
+                <div class="sub-name">{{ sub.name }}</div>
+                <div class="sub-amount">{{ "%.2f"|format(sub.amount) }} ₽</div>
+                <div class="sub-date">
+                    {{ sub.next_charge_date.strftime('%d.%m.%Y') if sub.next_charge_date else '' }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-data">Нет активных подписок с предстоящими списаниями</div>
+        {% endif %}
+
+        <h2 class="section-title">Быстрые действия</h2>
+        <div class="quick-actions">
+            <div class="action-card">
+                <h3>Добавить подписку</h3>
+                <p>Добавьте новую регулярную подписку</p>
+                <a href="/subscriptions" class="action-btn">Перейти к подпискам</a>
+            </div>
+
+            <div class="action-card">
+                <h3>Просмотреть все</h3>
+                <p>Посмотрите все ваши активные подписки</p>
+                <a href="/subscriptions" class="action-btn">Посмотреть подписки</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

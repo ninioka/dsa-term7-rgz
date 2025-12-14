@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Редактирование подписки - Управление подписками</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .form-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Редактирование подписки</h1>
+            <p>Измените данные вашей подписки</p>
+        </div>
+
+        <div class="form-container">
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <div class="current-values">
+                <h3>Текущие данные подписки:</h3>
+                <p><strong>ID:</strong> {{ subscription.id }}</p>
+                <p><strong>Название:</strong> {{ subscription.name }}</p>
+                <p><strong>Сумма:</strong> {{ subscription.amount }} ₽</p>
+                <p><strong>Периодичность:</strong> {{ subscription.periodicity }}</p>
+                <p><strong>Дата начала:</strong> {{ subscription.start_date }}</p>
+                <p><strong>Следующее списание:</strong> {{ subscription.next_charge_date }}</p>
+            </div>
+
+            <form method="POST" action="/edit-subscription/{{ subscription.id }}">
+                <div class="form-group">
+                    <label for="name">Название подписки:</label>
+                    <input type="text" id="name" name="name" value="{{ subscription.name }}"
+                        placeholder="Введите новое название" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Сумма (руб.):</label>
+                    <input type="number" id="amount" name="amount" value="{{ subscription.amount }}" step="0.01" min="1"
+                        required placeholder="0.00">
+                </div>
+
+                <div class="form-group">
+                    <label for="periodicity">Периодичность:</label>
+                    <select id="periodicity" name="periodicity" required>
+                        <option value="ежемесячно" {% if subscription.periodicity=='ежемесячно' %}selected{% endif %}>
+                            Ежемесячно</option>
+                        <option value="ежегодно" {% if subscription.periodicity=='ежегодно' %}selected{% endif %}>
+                            Ежегодно</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="next_charge_date">Дата следующего списания:</label>
+                    <input type="date" id="next_charge_date" name="next_charge_date"
+                        value="{{ subscription.next_charge_date }}" required>
+                </div>
+
+                <button type="submit" class="btn" style="background-color: #47A76A; color: white;">Сохранить изменения</button>
+                <button type="button" class="btn btn-secondary" onclick="location.href='/subscriptions'" style="background-color: #3498db;">
+                    Назад к подпискам
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Устанавливаем минимальную дату на сегодня
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('next_charge_date').min = today;
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,7 @@
+migrations:
+  - id: 1
+    file_path: "migrations/001_initial.sql"
+    description: "Создание таблицы для отслеживания миграций"
+  - id: 2
+    file_path: "migrations/002_create_subscriptions.sql"
+    description: "Создание таблиц пользователей, подписок и аудита"

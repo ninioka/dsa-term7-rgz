@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои подписки - Управление подписками</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #2980b9;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <img src="static\items\icons8-дата-оплаты-50.png" alt="">
+        <h1>Управление подписками</h1>
+        <div class="user-info">
+            <div>Пользователь: <span>{{ username }}</span></div>
+        </div>
+        <button class="logout-btn" onclick="location.href='/logout'">Выйти</button>
+    </div>
+
+    <div class="nav">
+        <a href="/dashboard">Панель управления</a>
+        <a href="/subscriptions" class="active">Мои подписки</a>
+    </div>
+
+    <div class="container">
+        {% if success %}
+        <div class="message success">{{ success }}</div>
+        {% endif %}
+
+        {% if error %}
+        <div class="message error">{{ error }}</div>
+        {% endif %}
+
+        <div class="page-header">
+            <h2>Мои подписки</h2>
+        </div>
+
+        <!-- Форма добавления подписки -->
+        <div class="add-form">
+            <h3>Добавить новую подписку</h3>
+            <form method="POST" action="/subscriptions">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Название подписки:</label>
+                        <input type="text" id="name" name="name" required placeholder="Например: Кинопоиск, Kion">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Сумма (руб.):</label>
+                        <input type="number" id="amount" name="amount" step="0.01" min="1" required placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="periodicity">Периодичность:</label>
+                        <select id="periodicity" name="periodicity" required>
+                            <option value="ежемесячно">Ежемесячно</option>
+                            <option value="ежегодно">Ежегодно</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="start_date">Дата начала:</label>
+                        <input type="date" id="start_date" name="start_date" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Добавить подписку</button>
+            </form>
+        </div>
+
+        <!-- Список подписок -->
+        <div class="subscriptions-list">
+            {% if subscriptions %}
+            {% for sub in subscriptions %}
+            <div class="subscription-item">
+                <div>
+                    <div class="sub-name">
+                        {{ sub.name }}
+                        <span
+                            class="periodicity-badge {% if sub.periodicity == 'ежемесячно' %}monthly-badge{% else %}yearly-badge{% endif %}">
+                            {{ sub.periodicity }}
+                        </span>
+                    </div>
+                    <div class="sub-details">
+                        Начало: {{ sub.start_date_formatted }} |
+                        Следующее списание: {{ sub.next_charge_date_formatted }}<br>
+                        Создана: {{ sub.created_at_formatted }}
+                    </div>
+                </div>
+
+                <div class="sub-amount">
+                    {{ "%.2f"|format(sub.amount) }} ₽
+                </div>
+
+                <div class="sub-actions">
+                    <a href="/edit-subscription/{{ sub.id }}" class="action-btn edit-btn">
+                        Редактировать
+                    </a>
+                    <button class="action-btn delete-btn"
+                        onclick="if(confirm('Удалить подписку {{ sub.name }}?')) location.href='/delete-subscription/{{ sub.id }}'">
+                        Удалить
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="no-subscriptions">
+                <h3>У вас пока нет активных подписок</h3>
+                <p>Добавьте первую подписку, используя форму выше.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        // Устанавливаем дату по умолчанию на сегодня
+        document.getElementById('start_date').valueAsDate = new Date();
+
+        // Форматирование сумм
+        document.querySelectorAll('.sub-amount').forEach(function (element) {
+            var amount = parseFloat(element.textContent);
+            if (!isNaN(amount)) {
+                element.textContent = amount.toFixed(2) + ' ₽';
+            }
+        });
+    </script>
+</body>
+
+</html>

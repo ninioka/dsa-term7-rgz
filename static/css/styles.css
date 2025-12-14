@@ -1,0 +1,629 @@
+/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f7fa;
+    color: #333;
+    min-height: 100vh;
+}
+
+.header {
+    background: #d43220;
+    color: white;
+    padding: 25px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    font-size: 1.8em;
+    width: 100%;
+    text-indent: 15px;
+}
+
+.user-info {
+    display: block;
+    width: 78%;
+    text-align: right;
+}
+
+.user-info span {
+    font-weight: bold;
+    color: #ecf0f1;
+}
+
+/* Навигация */
+.nav {
+    background: white;
+    padding: 15px 30px;
+    border-bottom: 2px solid #e9ecef;
+    display: flex;
+    gap: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.nav a {
+    color: #3498db;
+    background: #f5f7fa;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+.nav a:hover {
+    background: #f8f9fa;
+    color: #2980b9;
+}
+
+.nav a.active {
+    background: #3498db;
+    color: white;
+}
+
+/* Кнопки */
+.logout-btn,
+.btn,
+.action-btn,
+.submit-btn,
+.edit-btn,
+.delete-btn {
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.delete-btn {
+    background: #e74c3c;
+}
+
+.logout-btn {
+    background: #e74c3c;
+    border: white solid;
+    color: white;
+    padding: 10px 20px;
+    margin-left: 15px;
+    box-shadow: 0 0 2px 2px #c0392b;
+}
+
+.logout-btn:hover {
+    background: #c0392b;
+    transform: translateY(-2px);
+}
+
+.btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+.btn-warning {
+    background: #f39c12;
+    color: white;
+}
+
+.btn-warning:hover {
+    background: #e67e22;
+    transform: translateY(-2px);
+}
+
+.btn-success {
+    background: #27ae60;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #219653;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+
+/* Формы */
+.form-container {
+    padding: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #2c3e50;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #3498db;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+/* Карточки */
+.welcome-card,
+.stat-card,
+.action-card,
+.add-form,
+.subscriptions-list,
+.upcoming-list {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 2px solid #e9ecef;
+}
+
+.welcome-card {
+    padding: 30px;
+    margin-bottom: 30px;
+    border-left: 5px solid #3498db;
+}
+
+.welcome-card h2 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.welcome-card p {
+    color: #7f8c8d;
+}
+
+/* Сетки */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 25px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #3498db;
+}
+
+.stat-value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 10px 0;
+}
+
+.stat-label {
+    color: #7f8c8d;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.action-card {
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.action-card:hover {
+    transform: translateY(-3px);
+    border-color: #3498db;
+    box-shadow: 0 8px 20px rgba(52, 152, 219, 0.1);
+}
+
+.action-card h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.action-card p {
+    color: #7f8c8d;
+    margin-bottom: 20px;
+    font-size: 0.9em;
+}
+
+/* Списки подписок */
+.subscription-item {
+    padding: 20px;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+}
+
+.subscription-item:hover {
+    background: #f8f9fa;
+}
+
+.subscription-item:last-child {
+    border-bottom: none;
+}
+
+.sub-name {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 1.1em;
+}
+
+.sub-amount {
+    color: #27ae60;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.sub-date,
+.sub-details {
+    color: #7f8c8d;
+    font-size: 0.9em;
+}
+
+/* Бейджи периодичности */
+.periodicity-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 15px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+.monthly-badge {
+    background: #e8f4fc;
+    color: #3498db;
+}
+
+.yearly-badge {
+    background: #f5e8fc;
+    color: #9b59b6;
+}
+
+/* Сообщения */
+.error,
+.error-message,
+.message.error {
+    background: #fadbd8;
+    color: #e74c3c;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 2px solid #e74c3c;
+}
+
+.success,
+.message.success {
+    background: #d5f4e6;
+    color: #27ae60;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 2px solid #27ae60;
+}
+
+.section-title {
+    color: #2c3e50;
+    margin: 30px 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e9ecef;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.error,
+.success {
+    animation: fadeIn 0.5s;
+}
+
+/* Информационные блоки */
+.subscription-info,
+.current-values,
+.requirements {
+    padding: 15px;
+    padding-left: 25px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #3498db;
+}
+
+.subscription-info {
+    background: #f8f9fa;
+}
+
+.current-values {
+    background: #e8f4fc;
+}
+
+.requirements {
+    background: #f8f9fa;
+    margin-top: 20px;
+}
+
+.requirements h3,
+.current-values h3 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+/* Особые стили для login/register/index страниц */
+.auth-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-container {
+    max-width: 500px;
+    width: 100%;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.auth-header {
+    background: #e74c3c;
+    color: white;
+    padding: 30px;
+    text-align: center;
+}
+
+.auth-header h1 {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+/* Главная страница */
+.main-header {
+    background: #e74c3c;
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+}
+
+.main-header h1 {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+}
+
+.main-header p {
+    font-size: 1.2em;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.auth-buttons {
+    padding: 40px 30px;
+}
+
+/* Функции */
+.features {
+    background: #f8f9fa;
+    padding: 30px;
+    border-top: 2px solid #e9ecef;
+}
+
+.features h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.feature {
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+}
+
+.feature h3 {
+    color: #3498db;
+    margin-bottom: 10px;
+}
+
+/* Форма добавления/редактирования */
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h2 {
+    color: #2c3e50;
+    font-size: 1.8em;
+}
+
+.add-form {
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.add-form h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+/* Список подписок */
+.sub-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
+
+.edit-btn {
+    background: #3498db;
+    color: white;
+    padding: 8px 15px;
+}
+
+.edit-btn:hover {
+    background: #2980b9;
+}
+
+.delete-btn {
+    background: #e74c3c;
+    color: white;
+    padding: 8px 15px;
+}
+
+.delete-btn:hover {
+    background: #c0392b;
+}
+
+/* Пустые состояния */
+.no-data,
+.no-subscriptions {
+    text-align: center;
+    padding: 40px;
+    color: #7f8c8d;
+    background: white;
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+}
+
+.no-subscriptions {
+    padding: 60px 20px;
+    border-style: dashed;
+}
+
+/* Ссылки */
+.links {
+    text-align: center;
+    margin-top: 20px;
+    color: #7f8c8d;
+}
+
+.links a {
+    color: #3498db;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+/* Медиа-запросы */
+@media (max-width: 768px) {
+
+    .header,
+    .auth-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .stats-grid,
+    .quick-actions,
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subscription-item {
+        display: grid; 
+        grid-template-columns: 1fr; 
+        gap: 10px; 
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .sub-actions {
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .main-header h1 {
+        font-size: 2em;
+    }
+}
+
+@media (max-width: 600px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление финансовыми подписками</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .form-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            margin: 15px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: white;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+        }
+
+        .btn-register {
+            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Управление финансовыми подписками</h1>
+            <p>Контролируйте все ваши регулярные платежи в одном месте</p>
+        </div>
+        <div class="form-container">
+            <div class="auth-buttons">
+                <a href="/login" class="btn btn-login">Войти в систему</a>
+                <a href="/register" class="btn btn-register">Зарегистрироваться</a>
+            </div>
+
+            <div class="features">
+                <h2>Возможности системы:</h2>
+                <div class="features-grid">
+                    <div class="feature">
+                        <h3>Учет подписок</h3>
+                        <p>Добавляйте и отслеживайте все ваши подписки</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Напоминания</h3>
+                        <p>Не пропускайте сроки оплаты</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Аналитика</h3>
+                        <p>Смотрите статистику ваших расходов</p>
+                    </div>
+                    <div class="feature">
+                        <h3>Безопасность</h3>
+                        <p>Ваши данные в безопасности</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

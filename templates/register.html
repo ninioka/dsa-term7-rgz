@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация - Управление подписками</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+        .form-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Регистрация</h1>
+            <p>Создайте новый аккаунт</p>
+        </div>
+        
+        <div class="form-container">
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+            
+            {% if success %}
+            <div class="success">{{ success }}</div>
+            {% endif %}
+            
+            <form method="POST" action="/register">
+                <div class="form-group">
+                    <label for="username">Имя пользователя:</label>
+                    <input type="text" id="username" name="username" 
+                           placeholder="Придумайте уникальное имя" 
+                           value="{{ request.form.username if request.form }}" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль:</label>
+                    <input type="password" id="password" name="password" 
+                           placeholder="Не менее 6 символов" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm_password">Подтвердите пароль:</label>
+                    <input type="password" id="confirm_password" name="confirm_password" 
+                           placeholder="Повторите пароль" required>
+                </div>
+                
+                <button type="submit" class="btn">Создать аккаунт</button>
+            </form>
+            
+            <div class="requirements">
+                <h3>Требования к аккаунту:</h3>
+                <ul>
+                    <li>Имя пользователя: минимум 3 символа</li>
+                    <li>Пароль: минимум 6 символов</li>
+                    <li>Имя пользователя должно быть уникальным</li>
+                </ul>
+            </div>
+            
+            <div class="links">
+                <p>Уже есть аккаунт? <a href="/login">Войдите в систему</a></p>
+                <p><a href="/">← На главную страницу</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
